@@ -13,7 +13,7 @@ Network construction from a multiple sequence alignment is performed by the aln_
 | -a   | Required   | Multiple sequence alignment file FASTA file. |
 | -wt   | Required   |FASTA header identifier of the wild type protein sequence in the supplied FASTA file.   |
 | -pf   | Required   |Function map file. This file has one line per sequence in the FASTA file and identifies the phenotype of the sequence.  |
-| -sf   | Required   |Selected feature file that identifies the functions of interest for this analysis. One function per line in the file.   |
+| -sf   | Required   |Selected function file that identifies the functions of interest for this analysis. One function per line in the file.   |
 | -p   | Optional   |For a well known protein, this file provides a mechanism for adjusting the amino acid sequence numbering in the alignment file to match the well known positions for the canonical sequence.   |
 | -ps   | Optional   |Subset of amino acid positions to include in the constructed network.   |
 | -nf   | Required   |Path and file name for the output network file.   |
@@ -42,18 +42,47 @@ Example using the network constructed in the previous example:
 `python -m napa.analyze.net_analysis -nf  results\TEM-aln-net.txt -mt undir -pl 3 -ct path -co results\net_path_out.txt`
 
 
+<br>
+### Phylogenetic Tree Network Construction
 
--a C:\Users\mryan\git\NAPA-dev\NAPA\tests\data\classA.protein.fasta
--pl C:\Users\mryan\git\NAPA-dev\NAPA\tests\data\TEM-pos2aa.txt
+The alternate network construction method uses an ensemble of phylogenetic trees to construct a directed network.  To run this example the trees.zip file in [[Sample Data]] needs to be downloaded and unzipped.  Phylogenetic tree network construction is performed by the phylo_mut_pairs module.
+
+#### phylo_mut_pairs parameter description
+
+|  |  |  |
+| :------- | :------: | :--------------------- |
+| -a   | Required   | Multiple sequence alignment file FASTA file. |
+| -d   | Required   |Tree distance cutoff.   |
+| -wt   | Required   |FASTA header identifier of the wild type protein sequence in the supplied FASTA file.   |
+| -af   | Required   |Function map file. This file has one line per sequence in the FASTA file and identifies the phenotype of the sequence.  |
+| -sf   | Required   |Selected function file that identifies the functions of interest for this analysis. One function per line in the file.   |
+| -ft   | Optional   |Function transitions of interest.   |
+| -tl   | Required   |File with list of Tree files.  Contains path/file name of each of the phylogentic trees in the input tree ensemble.   |
+| -is   | Required   |File with identifiers of tree internal nodes.   |
+| -if   | Required   |File with internal node functional associations.   |
+| -mt   | Required   |"dir" or "undir" to indicate whether a directed or undirected network should be constructed.  |
+| -pt   | Required   |p_value threshold  |
+| -pl   | Optional   |For a well known protein, this file provides a mechanism for adjusting the amino acid sequence numbering in the alignment file to match the well known positions for the canonical sequence.   |
+| -ps   | Optional   |Subset of amino acid positions to include in the constructed network.   |
+| -nf   | Required   |Path and file name for the output network file.   |
+
+Example using the network constructed in the previous example:
+
+`python -m napa.analyze.phylo_mut_pairs -a test\classA.protein.fasta
+-pl test\TEM-pos2aa.txt
 -d 0.5 
 -wt "TEM_1"
--ps C:\Users\mryan\git\NAPA-dev\NAPA\tests\data\TEM-posSubset.txt
--af C:\Users\mryan\git\NAPA-dev\NAPA\tests\data\TEM-functions.txt
--ft C:\Users\mryan\git\NAPA-dev\NAPA\tests\data\TEM-ext-spec-transitions.txt
--sf C:\Users\mryan\git\NAPA-dev\NAPA\tests\data\sel-funcs.txt
--tl C:\Users\mryan\git\NAPA-dev\NAPA\tests\data\tree-file-list.txt
--is C:\Users\mryan\git\NAPA-dev\NAPA\tests\data\int-anc-seq-file-list.txt
--if C:\Users\mryan\git\NAPA-dev\NAPA\tests\data\int-node-func-file-list.txt
+-ps test\TEM-posSubset.txt
+-af test\TEM-functions.txt
+-ft test\TEM-ext-spec-transitions.txt
+-sf test\sel-funcs.txt
+-tl test\tree-file-list.txt
+-is test\int-anc-seq-file-list.txt
+-if test\int-node-func-file-list.txt
 -mt dir
 -pt 0.01
--nf C:\Users\mryan\git\NAPA-dev\NAPA\tests\results\TEM-phylo-net.dir.txt
+-nf results\TEM-phylo-net.dir.txt`
+
+The output of phylo_mut_pairs may then be run through net_analyze:
+
+`python -m napa.analyze.net_analysis -nf  results\TEM-phylo-net.dir.txt -mt dir -pl 3 -ct path -co results\net_path_out.txt`
