@@ -28,10 +28,45 @@ Optionally, if the position of amino acids in the multiple sequence alignment fi
 
 [Insert description of file contents.  Is it mapping from the MSA to the position number that should be used e.g. position 1 of MSA should now be called 3?  Why does it have AA sequence?  Is that the sequence of the wild type in the alignment?]
 
+<br>
 ### Selected Function File
 
 This file contains a list (one per line) of the functions (phenotypes) that should be used to construct the network.  The functions listed in the file should be functions that occur in the Sequence to Function Map file. 
 
 [Add more detail on how the selected functions influence the network construction?]
+
+
+***
+
+The following files are specific to network construction with phylogenetic trees:
+
+<br>
+### Selected Transitions File
+
+In addition to selecting features, network construction can focus on transition between features (acquisition of adaptations).  This file (optional) specifies the transitions to focus on.  Transitions are specified - one transitions per line - separated by a tab.  Both functions listed should occur in the Sequence to Function Map file.
+
+<br>
+### Tree List File
+
+Sets of phylogenetic trees to be used in directed network construction are created using the Mr. Bayes phylogenetic analysis package.  For example, to run Mr. Bayes on the sample protein sequences, the following command line would be run:
+  
+        [Insert example of how to run Mr. Bayes to get the trees we need.  Explain any optional parms that are important]
+
+The result of Mr. Bayes analysis is a directory per run of phylogenetic trees.  The Tree List File needed by NAPA contains a fully qualified path to each of the created trees - one per line of the file. The Mr. Bayes tree files can be identified in the run directory by the .tree file extension.
+
+<br>
+### Internal Tree Node File
+
+[Description of Internal tree node and how to produce this file is needed here  - I think it involves pycogent - if possible include a command line to get the internal node file any describe and important parameters]
+
+<br>
+### Internal Node Function File
+
+[Description of Internal Node Function File and how to produce this file is needed here  - I think it involves R - if possible include a R code / command line and describe any important steps]
+
+
+
+
+
 
    
