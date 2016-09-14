@@ -20,7 +20,7 @@ Network construction from a multiple sequence alignment is performed by the aln_
 
 Example assuming input files from from the [[Sample Data]] are in a local directory called test and there is a second directory results to hold the output:
 
-`python -m napa.analyze.aln_mut_pairs -a test\classA.protein.fasta -p test\TEM-pos2aa.txt -wt "TEM_1" -ps test\TEM-posSubset.txt -pf test\TEM-functions.txt -sf test\sel-funcs.txt -nf results\TEM-aln-net.txt`
+`python -m napa.analyze.aln_mut_pairs -a test/classA.protein.fasta -p test/TEM-pos2aa.txt -wt "TEM_1" -ps test/TEM-posSubset.txt -pf test/TEM-functions.txt -sf test/sel-funcs.txt -nf results/TEM-aln-net.txt`
 
 <br>
 ### Network Analysis
@@ -39,7 +39,7 @@ Network analysis uses the network constructed above and is capable of running va
 
 Example using the network constructed in the previous example:
 
-`python -m napa.analyze.net_analysis -nf  results\TEM-aln-net.txt -mt undir -pl 3 -ct path -co results\net_path_out.txt`
+`python -m napa.analyze.net_analysis -nf  results/TEM-aln-net.txt -mt undir -pl 3 -ct path -co results/net_path_out.txt`
 
 
 <br>
@@ -68,21 +68,21 @@ The alternate network construction method uses an ensemble of phylogenetic trees
 
 Example using the network constructed in the previous example:
 
-`python -m napa.analyze.phylo_mut_pairs -a test\classA.protein.fasta
--pl test\TEM-pos2aa.txt
+`python -m napa.analyze.phylo_mut_pairs -a test/classA.protein.fasta
+-pl test/TEM-pos2aa.txt
 -d 0.5 
 -wt "TEM_1"
--ps test\TEM-posSubset.txt
--af test\TEM-functions.txt
--ft test\TEM-ext-spec-transitions.txt
--sf test\sel-funcs.txt
--tl test\tree-file-list.txt
--is test\int-anc-seq-file-list.txt
--if test\int-node-func-file-list.txt
+-ps test/TEM-posSubset.txt
+-af test/TEM-functions.txt
+-ft test/TEM-ext-spec-transitions.txt
+-sf test/sel-funcs.txt
+-tl test/tree-file-list.txt
+-is test/int-anc-seq-file-list.txt
+-if test/int-node-func-file-list.txt
 -mt dir
 -pt 0.01
--nf results\TEM-phylo-net.dir.txt`
+-nf results/TEM-phylo-net.dir.txt`
 
 The output of phylo_mut_pairs may then be run through net_analyze:
 
-`python -m napa.analyze.net_analysis -nf  results\TEM-phylo-net.dir.txt -mt dir -pl 3 -ct path -co results\net_path_out.txt`
+`python -m napa.analyze.net_analysis -nf  results/TEM-phylo-net.dir.txt -mt dir -pl 3 -ct path -co results/net_path_out.txt`
