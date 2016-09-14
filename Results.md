@@ -10,6 +10,8 @@ The result of NAPA is first a network representing [description of biological in
 
 [Describe how to view network in cytoscape]
 
+[Note: the network file from multi seq alignment is different from the phylo network file in format (two columns vs three)  Both seem to work OK for Network Analysis.  Explain the difference or change so the produced networks are the same.] 
+
 <br>
 ### Network Analysis
 
