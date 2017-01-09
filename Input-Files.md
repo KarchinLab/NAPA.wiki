@@ -56,7 +56,7 @@ As mutations arise along the phylogeny branch, the function of the corresponding
 Sets of phylogenetic trees to be used in directed and undirected phylogeny based network construction can be created using the [MrBayes](http://mrbayes.sourceforge.net/) phylogeny inference package. The tree and associated information files should be provided in the same directory and the file types should differ by suffix. There should be two to three file types associated with a given tree in the ensemble:
 * Required: The tree, with branch lengths specified, in standard Newick format. 
 * Required: A FASTA formatted alignment of internal tree node sequences in the Newick formatted tree ([reconstructed](http://pycogent.org/cookbook/using_likelihood_to_perform_evolutionary_analyses.html#reconstructing-ancestral-sequences) from that tree and the leaf node multiple sequence alignment). 
-* Optional: To include only sequences with a given functional annotation, each tree file has to have an associated file containing the reconstructed functional categories for each internal node.
+* Optional: To include only sequences with a given functional annotation, each tree file has to have an associated file containing the [reconstructed functional categories](http://lukejharmon.github.io/ilhabela/instruction/2015/07/03/ancestral-states-2/) for each internal node.
 
 <!---
         [Insert example of how to run Mr. Bayes to get the trees we need.  Explain any optional parms that are important]
