@@ -61,13 +61,13 @@ Sets of phylogenetic trees to be used in directed and undirected phylogeny based
 Here, internal nodes are of the form edge\<number\>.
 * Required: A FASTA formatted alignment of internal tree node sequences in the Newick formatted tree ([reconstructed](http://pycogent.org/cookbook/using_likelihood_to_perform_evolutionary_analyses.html#reconstructing-ancestral-sequences) from that tree and the leaf node multiple sequence alignment). For example, from `run1.15020000.nwk.tree.anc.prot.fasta`.
 ```
->edge.137
+>edge137
 MSIQHFRVALIPFFAAFCLPVFAHPETLVKDVKDAEDQLGARVGYIELDLNSGKILESFR
 ...
->edge.138
+>edge138
 MSIQHFRVALIPFFAAFCLPVFAHPETLVKDVKDAEDQLGARVGYIELDLNSGKILESFR
 ...
->edge.139
+>edge139
 MSIQHFRVALIPFFAAFCLPVFAHPETLVKDVKDAEDQLGARVGYIELDLNSGKILESFR
 ...
 ```
