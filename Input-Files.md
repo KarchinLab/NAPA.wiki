@@ -54,10 +54,33 @@ As mutations arise along the phylogeny branch, the function of the corresponding
 ### Phylogeny ensemble trees and associated data
 
 Sets of phylogenetic trees to be used in directed and undirected phylogeny based network construction can be created using the [MrBayes](http://mrbayes.sourceforge.net/) phylogeny inference package. The tree and associated information files should be provided in the same directory and the file types should differ by suffix. There should be two to three file types associated with a given tree in the ensemble:
-* Required: The tree, with branch lengths specified, in standard Newick format. 
-* Required: A FASTA formatted alignment of internal tree node sequences in the Newick formatted tree ([reconstructed](http://pycogent.org/cookbook/using_likelihood_to_perform_evolutionary_analyses.html#reconstructing-ancestral-sequences) from that tree and the leaf node multiple sequence alignment). 
-* Optional: To include only sequences with a given functional annotation, each tree file has to have an associated file containing the [reconstructed functional categories](http://lukejharmon.github.io/ilhabela/instruction/2015/07/03/ancestral-states-2/) for each internal node.
+* Required: The tree, with branch lengths and internal node names specified, in standard Newick format. For example, from `run1.15020000.int_nwk.tree`:
+```
+(...(...(...(TEM_90:0.01,TEM_168:0.01)edge134:0.00)edge135:0.00,TEM_183:0.02)edge136:0.00)edge137:0.00,TEM_1:0.01)edge138:0.00)edge139:0.01)
+```
+Here, internal nodes are of the form edge\<number\>.
+* Required: A FASTA formatted alignment of internal tree node sequences in the Newick formatted tree ([reconstructed](http://pycogent.org/cookbook/using_likelihood_to_perform_evolutionary_analyses.html#reconstructing-ancestral-sequences) from that tree and the leaf node multiple sequence alignment). For example, from `run1.15020000.nwk.tree.anc.prot.fasta`.
+```
+>edge.137
+MSIQHFRVALIPFFAAFCLPVFAHPETLVKDVKDAEDQLGARVGYIELDLNSGKILESFR
+...
+>edge.138
+MSIQHFRVALIPFFAAFCLPVFAHPETLVKDVKDAEDQLGARVGYIELDLNSGKILESFR
+...
+>edge.139
+MSIQHFRVALIPFFAAFCLPVFAHPETLVKDVKDAEDQLGARVGYIELDLNSGKILESFR
+...
+```
+Only internal node sequences are provided here, as the leaf node sequences are simply the multiple sequence alignment.
 
+* Optional: To include only sequences with a given functional annotation, each tree file has to have an associated file containing the [reconstructed functional categories](http://lukejharmon.github.io/ilhabela/instruction/2015/07/03/ancestral-states-2/) for each internal node. For example, from `run1.15020000.internalStates.txt`
+```
+...
+"edge137" "2b"
+"edge138" "2b"
+"edge139" "2b"
+...
+```
 <!---
         [Insert example of how to run Mr. Bayes to get the trees we need.  Explain any optional parms that are important]
 The result of Mr. Bayes analysis is a directory per run of phylogenetic trees.  The Tree List File needed by NAPA contains a fully qualified path to each of the created trees - one per line of the file. The Mr. Bayes tree files can be identified in the run directory by the .tree file extension.
