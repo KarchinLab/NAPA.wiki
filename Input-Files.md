@@ -4,7 +4,7 @@ Network construction requires a multiple sequence alignment of protein sequences
 
 <br>
 ### FASTA formatted Multiple Sequence Alignment File (Required)
-The file for the ____ parameter contains a set the amino acid sequences of a set of functional orthologs, aligned with [standard multiple sequence alignment tools](https://en.wikipedia.org/wiki/List_of_sequence_alignment_software#Multiple_sequence_alignment).  The multiple sequence alignment needs to be in the FASTA format, with standard amino acid characters and gap characters '-', e.g.:  
+The file for the `aln_fasta_file` parameter contains a set the amino acid sequences of a set of functional orthologs, aligned with [standard multiple sequence alignment tools](https://en.wikipedia.org/wiki/List_of_sequence_alignment_software#Multiple_sequence_alignment).  The multiple sequence alignment needs to be in the FASTA format, with standard amino acid characters and gap characters '-', e.g.:  
 ```
 >PSE_4_partial
 ---MKFLLAFSLLIPSVVFASSSKFQQVEQDVKAIEVSLS
