@@ -14,5 +14,6 @@ are not already installed.
 * networkx
 * ete2
 * joblib
+* pyyaml
 
 Note the pip scipy installation can sometimes have issues.  If so, alternate methods of installing scipy may be preferable.  See [scipy install](http://www.scipy.org/install.html) for details.  Then rerun pip install napa.
