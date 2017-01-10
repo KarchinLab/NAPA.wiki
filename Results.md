@@ -41,11 +41,11 @@ In CytoScape 3, network nodes (mutations) can be colored by their community assi
 
 #### Network node centralities
 
-NAPA calculates several standard node centrality metrics (measures of node importance in the network) as implemented in [NetworkX](https://networkx.github.io/documentation/development/reference/algorithms.centrality.html). The local centrality metrics, measure the immediate connectivity of a node and include degree centrality and strength. Global centralities include betweenness, closeness, and eigenvalue. Every row in the centrality table is a node (mutation), every column represents a given centrality.
+NAPA calculates several standard node centrality metrics (measures of node importance in the network) as implemented in [NetworkX](https://networkx.github.io/documentation/development/reference/algorithms.centrality.html). The local centrality metrics, measure the immediate connectivity of a node and include degree centrality and strength. Global centralities include shortest path based metrics, such as betweenness and closeness centralities, as well as eigenvalue and pagerank centralities. Additionally, in NAPA we implemented the k-path centrality, which is a random walk approximation to shortest path betweenness centrality. Every row in the centrality table is a node (mutation), every column is a centrality value. 
 
 | node.or.path | glob.betw | glob.close | glob.eigen | glob.kpath | glob.pagerank | loc.deg | loc.strength |
 |--------------|-----------|------------|------------|------------|---------------|---------|--------------|
-| E104K        | 0.2709    | 1.1751     | 0.4710     | 0.3096     | 0.1244        | 0.6562  | 0.143        |
+| E104K        | 0.2709    | 1.1751     | 0.4710     | 0.3096     | 0.1244        | 0.6562  | 0.1430       |
 | G238S        | 0.1896    | 1.1660     | 0.3852     | 0.2543     | 0.1009        | 0.5312  | 0.1133       |
 | M182T        | 0.0758    | 1.1393     | 0.3431     | 0.2189     | 0.0826        | 0.4375  | 0.0931       |
 | R164H        | 0.0484    | 1.0486     | 0.1276     | 0.0995     | 0.0375        | 0.2812  | 0.0386       |
@@ -55,13 +55,40 @@ NAPA calculates several standard node centrality metrics (measures of node impor
 
 #### Network absolute path centralities
 
-Shortest path betweenness and k-path centralities.
+The path betweenness centrality is an extension of the node betweenness centrality to multiple nodes connected in a path, as described in [previous work](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002184#s4). Both the shortest path and the k-path node betweenness centrality can be extended to path betweenness centralities. A centrality table is output here, in which every row represents a path and there are columns for the shortest path and k-path betweenness centralities. 
+
+| Path              | betw_kpath | betw_shortest_path |
+|-------------------|------------|--------------------|
+| E240K_T265M_R164H | 0.028      | 0.000              |
+| T265M_R164H_E104K | 0.021      | 0.000              |
+| R164H_E104K_G238S | 0.014      | 0.000              |
+| A237T_E240K_T265M | 0.012      | 0.000              |
+| G238S_E240K_T265M | 0.011      | 0.022              |
+| E104K_G238S_M182T | 0.011      | 0.000              |
+| E104K_M182T_G238S | 0.011      | 0.000              |
+| E240K_R164S_E104K | 0.010      | 0.000              |
+| G238S_E104K_M182T | 0.010      | 0.022              |
+| E240K_G238S_E104K | 0.010      | 0.074              |
+| R164H_E104K_M182T | 0.009      | 0.000              |
+| E104K_G238S_E240K | 0.008      | 0.051              |
+| R164S_A237T_E240K | 0.008      | 0.000              |
+| A237T_E240K_G238S | 0.008      | 0.000              |
+| M182T_G238S_E240K | 0.007      | 0.000              |
 
 #### Network relative path centralities
 
-Local and global path relative centralities.
+The relative path centralities are the based on the node centralities above. When a node gets added to the path, the previous links in the path get removed from the network, and the node's centrality in the new network is reported as the centrality of the current path.
 
-
+| node.or.path |       |       | loc.in.deg | loc.out.deg | loc.in.strength | loc.out.strength | glob.close | glob.eigen | glob.pagerank | glob.betw | glob.kpath | num.net.nodes |
+|--------------|-------|-------|------------|-------------|-----------------|------------------|------------|------------|---------------|-----------|------------|---------------|
+| G238S        | ----  | ----  | 0.0714     | 1.8605      | 0.6058          | 0.0561           | 0.235      | 0.2857     | 0.0922        | 0.5       | 0.1821     | 15            |
+| G238S        | E104K | ----  | 0.0989     | 2.035       | 0.6842          | 0.0817           | 0.2827     | 0.3571     | 0.1081        | 0.5714    | 0.2526     | 15            |
+| G238S        | E104K | M182T | 0.0577     | 0.7736      | 0.1181          | 0.0157           | 0.0381     | 0.3077     | 0.1012        | 0.0769    | 0.0086     | 14            |
+| E240K        | ----  | ----  | 0.0495     | 1.1242      | 0.154           | 0.062            | 0.1079     | 0.2857     | 0.1017        | 0.5       | 0.0618     | 15            |
+| E240K        | T265M | ----  | 0.0275     | 1.25        | 0.1855          | 0.0212           | 0.0806     | 0.1429     | 0.0319        | 0.4286    | 0.071      | 15            |
+| E240K        | T265M | R164S | 0.0769     | 1.2476      | 0.1459          | 0.02             | 0.0705     | 0.2308     | 0.0488        | 0.3077    | 0.034      | 14            |
+| E240K        | G238S | ----  | 0.0714     | 1.8605      | 0.6058          | 0.0561           | 0.235      | 0.2857     | 0.0922        | 0.5       | 0.1821     | 15            |
+| E240K        | G238S | E104K | 0.1474     | 1.7971      | 0.7297          | 0.0444           | 0.3434     | 0.3846     | 0.1164        | 0.6154    | 0.2721     | 14            |
 
 
 
