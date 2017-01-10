@@ -35,9 +35,9 @@ Network construction can be restricted to a subset of the amino acids. The user 
 
 The file for the `prot_func_file` configuration parameter identifies the function or phenotype category (if multiple categories exist and are known) of each of the sequences in the multiple sequence alignment file. This file is tab separated with a header line followed by one line per sequence. Each line has two columns: the identifier of the sequence (FASTA header) followed by the function.
 <br>
-### Selected Function File
+### Selected Function File (Optional)
 
-The file the `sel_prot_func_file` parameter contains a list (one per line) of the functions (phenotypes) that should be used to construct the network.  The functions listed in the file should be a subset of the functions that occur in the Sequence to Function Map file. Only the sequences with a functional assignment contained in this file will be used to construct the alignment based network. For the phylogeny based network, only the sub-tree(s) encompassing sequences with corresponding selected functions will be used. 
+The file the `sel_prot_func_file` parameter contains a list (one per line) of the functions (phenotypes) that should be used to construct the network. The functions listed in the file should be a subset of the functions that occur in the Sequence to Function Map file. Only the sequences with a functional assignment contained in this file will be used to construct the alignment based network. For the phylogeny based network, only the sub-tree(s) encompassing sequences with corresponding selected functions will be used. 
 <!---
 [Add more detail on how the selected functions influence the network construction?]
 -->
