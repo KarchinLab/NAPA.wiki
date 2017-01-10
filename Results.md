@@ -11,7 +11,7 @@ E104K   M182T   0.029707
 A237T   E240K   0.015209
 G238S   E240K   0.036027
 ```
-Networks in this format can be visualized in [CytoScape](http://www.cytoscape.org/what_is_cytoscape.html) or [Gephi](https://gephi.org/features/), for example. In CytoScape, the network can be [directly imported](http://wiki.cytoscape.org/Cytoscape_User_Manual/Creating_Networks) from the table above. The [yFiles organic automatic layout](http://wiki.cytoscape.org/Cytoscape_User_Manual/Navigation_Layout) could then be used.
+Networks in this format can be visualized in [CytoScape](http://www.cytoscape.org/what_is_cytoscape.html) or [Gephi](https://gephi.org/features/), for example. In CytoScape, the network can be [directly imported](http://wiki.cytoscape.org/Cytoscape_User_Manual/Creating_Networks) from the table above. The [yFiles organic automatic layout](http://wiki.cytoscape.org/Cytoscape_User_Manual/Navigation_Layout) could then be applied.
 
 <!---
 [Description of content and meaning of network file]
@@ -77,7 +77,7 @@ The path betweenness centrality is an extension of the node betweenness centrali
 
 #### Network relative path centralities
 
-The relative path centralities are the based on the node centralities above. When a node gets added to the path, the previous links in the path get removed from the network, and the node's centrality in the new network is reported as the centrality of the current path.
+The relative path centralities are the based on the node centralities above. When a node gets added to the path, the previous links in the path get removed from the network, and the node's centrality in the new network is reported as the centrality of the current path. We hypothesize that, if a given centrality during a path increases as nodes are added, then the path corresponds to a favorable adaptive trajectory.
 
 | node.or.path |       |       | loc.in.deg | loc.out.deg | loc.in.strength | loc.out.strength | glob.close | glob.eigen | glob.pagerank | glob.betw | glob.kpath | num.net.nodes |
 |--------------|-------|-------|------------|-------------|-----------------|------------------|------------|------------|---------------|-----------|------------|---------------|
