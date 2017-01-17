@@ -3,7 +3,7 @@ Sample data to use with the Quick Start example processing flows:
 
 ###(Multiple sequence) alignment based network reconstruction
 
-* [TEM-SHV-prot-aln.fasta](https://github.com/KarchinLab/napa/blob/master/NAPA/tests/data/TEM-SHV-prot-aln.fasta) - Protein Multiple Sequence Alignment
+* [TEM-SHV-prot-aln.fasta](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-SHV-prot-aln.fasta) - Protein Multiple Sequence Alignment
 * [TEM-pos-list.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-pos-list.txt) - Position Re-Map File
 * [TEM-pos-subset.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-pos-subset.txt) - Position Subset
 * [TEM-functions.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-functions.txt) - Function Map File
