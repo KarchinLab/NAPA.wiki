@@ -18,7 +18,6 @@ NAPA requires as input a multiple sequence alignment of related protein sequence
 [[Sample Data]]<br>
 [[Input Files]]<br>
 [[Results]]<br>
-[[API]]<br>
 [[FAQ]]<br>____
 
 ## Publication   
