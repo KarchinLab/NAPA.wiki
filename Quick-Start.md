@@ -35,6 +35,7 @@ The run_napa module uses a yaml configuration file (-c option above) for all of 
 
 Additionally, if you would like to try undirected network construction, use the phylo.undir.config.yaml sample configuration file.
 <br>
+### Directed Network Analysis
 <br>
 The network files constructed above can then be used to perform analysis using the same .yaml configuration file:
 
