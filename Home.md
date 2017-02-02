@@ -2,9 +2,9 @@
 
 [Karchin Lab](http://karchinlab.org/), Institute of Computational Medicine, Johns Hopkins University.
 
-   Author: **Violeta Beleva-Guthrie**
+   Author: **Violeta Beleva Guthrie**
 
-   Contact: **vbeleva@gmail.com**
+   Contact: vbeleva at jhu dot edu
    
 
 NAPA is a python package that performs network construction and analysis to investigate intra-protein residue coevolution.  Network analysis is particularly useful in evaluating recent genetic evolution of novel functions resulting from multiple mutations that interact in a non-linear fashion.  An example is the adaptation of β-lactamase to confer antibiotic resistance. 
