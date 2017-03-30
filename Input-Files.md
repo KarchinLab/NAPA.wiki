@@ -5,6 +5,7 @@ Network construction requires a multiple sequence alignment of protein sequences
 <br>
 ### FASTA formatted Multiple Sequence Alignment File (Required)
 The file for the `aln_fasta_file` parameter contains a set the amino acid sequences of a set of functional orthologs, aligned with [standard multiple sequence alignment tools](https://en.wikipedia.org/wiki/List_of_sequence_alignment_software#Multiple_sequence_alignment).  The multiple sequence alignment needs to be in the FASTA format, with standard amino acid characters and gap characters '-', e.g.:  
+
 ```
 >PSE_4_partial
 ---MKFLLAFSLLIPSVVFASSSKFQQVEQDVKAIEVSLS
@@ -68,6 +69,7 @@ Here, internal nodes are of the form edge\<number\>.
 #### Internal node sequence file (Required)
 A FASTA formatted alignment of internal tree node sequences in the Newick formatted tree 
 ([reconstructed](http://pycogent.org/cookbook/using_likelihood_to_perform_evolutionary_analyses.html#reconstructing-ancestral-sequences) from that tree and the leaf node multiple sequence alignment). For example, from `run1.15020000.nwk.tree.anc.prot.fasta`.
+ 
 ```
 >edge137
 MSIQHFRVALIPFFAAFCLPVFAHPETLVKDVKDAEDQLGARVGYIELDLNSGKILESFR
@@ -84,6 +86,7 @@ Only internal node sequences are provided here, as the leaf node sequences are s
 <br>
 #### Reconstructed functional categories file (Optional) 
 To include only sequences with a given functional annotation, each tree file has to have an associated file containing the [reconstructed functional categories](http://lukejharmon.github.io/ilhabela/instruction/2015/07/03/ancestral-states-2/) for each internal node. For example, from `run1.15020000.internalStates.txt`
+
 ```
 ...
 "edge137" "2b"
