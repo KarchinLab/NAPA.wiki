@@ -5,9 +5,9 @@ Network construction requires a multiple sequence alignment of protein sequences
 <br>
 ### FASTA formatted Multiple Sequence Alignment File (Required)
 The file for the `aln_fasta_file` parameter contains a set the amino acid sequences of a set of functional orthologs, aligned with 
-[standard multiple sequence alignment tools](https://en.wikipedia.org/wiki/List_of_sequence_alignment_software#Multiple_sequence_alignment).  The multiple sequence alignment needs to be in the FASTA format, with standard amino acid characters and gap characters '-', e.g.:  
+[standard multiple sequence alignment tools (https://en.wikipedia.org/wiki/List_of_sequence_alignment_software#Multiple_sequence_alignment).  The multiple sequence alignment needs to be in the FASTA format, with standard amino acid characters and gap characters '-', e.g.:  
 
-```
+ ```
 >PSE_4_partial
 ---MKFLLAFSLLIPSVVFASSSKFQQVEQDVKAIEVSLS
 ARIGVSVLDTQNGEYWD-YNADERFPMMSTFKVVLCGAVL
@@ -60,16 +60,18 @@ Sets of phylogenetic trees to be used in directed and undirected phylogeny based
 <br>
 #### Phylogenetic tree file (Required)
 The tree, with branch lengths and internal node names specified, in standard Newick format (Required). 
-For example, from `run1.15020000.int_nwk.tree`:
+For example, from `run1.15020000.int_nwk.tree` :
+
 ```
 (...(...(...(TEM_90:0.01,TEM_168:0.01)edge134:0.00)edge135:0.00,TEM_183:0.02)edge136:0.00)edge137:0.00,TEM_1:0.01)edge138:0.00)edge139:0.01)
+
 ```
 Here, internal nodes are of the form edge\<number\>.
 
 <br>
 #### Internal node sequence file (Required)
 A FASTA formatted alignment of internal tree node sequences in the Newick formatted tree 
-([reconstructed](http://pycogent.org/cookbook/using_likelihood_to_perform_evolutionary_analyses.html#reconstructing-ancestral-sequences) from that tree and the leaf node multiple sequence alignment). For example, from `run1.15020000.nwk.tree.anc.prot.fasta`.
+[reconstructed](http://pycogent.org/cookbook/using_likelihood_to_perform_evolutionary_analyses.html#reconstructing-ancestral-sequences) from that tree and the leaf node multiple sequence alignment. For example, from `run1.15020000.nwk.tree.anc.prot.fasta`.
  
 ```
 >edge137
