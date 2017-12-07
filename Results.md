@@ -35,6 +35,7 @@ Communities are densely connected sets of nodes in the network. In our network, 
 | E104K | 3                      | 2                      | 0                       | 0                        | 0                      | 0                      |
 | G238S | 2                      | 2                      | 0                       | 0                        | 0                      | 0                      |
 | M182T | 3                      | 2                      | 0                       | 0                        | 0                      | 0                      |
+
 The community partition was computed at different resolutions, and the resulting modularity is also given in the column name. For example, `comm.res_0.5.mod_0.020` means that a resolution of 0.5 was used and the resulting modularity is 0.020. In general, the community assignment with the highest modularity should be used, in this case `comm.res_1.0.mod_0.156`
 
 In CytoScape 3, network nodes (mutations) can be colored by their community assignment, by importing the table above as an [attribute table](http://wiki.cytoscape.org/Cytoscape_3/UserManual/Attributes) and setting visual node attributes with a [discrete mapper](http://wiki.cytoscape.org/Cytoscape_User_Manual/Visual_Styles).
