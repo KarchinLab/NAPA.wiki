@@ -1,8 +1,8 @@
-##Sample Data
+## Sample Data
 Sample data to use with the Quick Start example processing flows:
 
 
-###(Multiple sequence) alignment based network reconstruction
+### (Multiple sequence) alignment based network reconstruction
 
 * [aln.config.yaml](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/config/aln.config.yaml) - Configuration File
 * [TEM-SHV-prot-aln.fasta](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-SHV-prot-aln.fasta) - Protein Multiple Sequence Alignment
@@ -11,7 +11,7 @@ Sample data to use with the Quick Start example processing flows:
 * [TEM-functions.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-functions.txt) - Function Map File
 * [TEM-functions-selected.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-functions-selected.txt) - Selected Functions
 
-###Phylogeny based network reconstruction
+### Phylogeny based network reconstruction
 
 * All files used in the alignment based network
 * [phylo.dir.config.yaml](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/config/phylo.dir.config.yaml) - Configuration File (Directed)
