@@ -52,16 +52,25 @@ Network construction can be restricted to a subset of the amino acids. The user 
 
 ### Sequence to Function Map File (Optional)
 
-The file for the `prot_func_file` configuration parameter identifies the function or phenotype category (if multiple categories exist and are known) of some or all of the sequences in the multiple sequence alignment file. This file is tab separated with a header line followed by one line per sequence. Each line has two columns: the identifier of the sequence (FASTA header without the ">") followed by the function.
+The file for the `prot_func_file` configuration parameter identifies the function or phenotype category (if multiple categories exist and are known) of some or all of the sequences in the multiple sequence alignment file. This file is tab separated with a header line followed by one line per sequence. Each line has two columns: the identifier of the sequence (FASTA header without the ">") followed by the functional category. 
 ```
 leafnode   function
 TEM_1      2b
 TEM_2      2b
 TEM_3      2be
 TEM_4      2be
+...
 ```
+For TEM \beta-lactamases, there is a well known [functional classification](http://aac.asm.org/content/54/3/969.full)
+
 ### Selected Function File (Optional)
 The file the `sel_prot_func_file` parameter contains a list (one per line) of the functions (phenotypes) that should be used to construct the network. The functions listed in the file should be a subset of the functions that occur in the Sequence to Function Map file. Only the sequences with a functional assignment contained in this file will be used to construct the alignment based network. For the phylogeny based network, only the sub-tree(s) encompassing sequences with corresponding selected functions will be used. 
+
+```
+2be
+2ber
+```
+
 <!---
 [Add more detail on how the selected functions influence the network construction?]
 -->
@@ -71,8 +80,13 @@ The following files are specific to the phylogeny based network construction:
 
 
 ### Selected Functional Transitions File (Optional)
-As mutations arise along the phylogeny branch, the function of the corresponding (internal node) sequences can change. To allow only a subset of all possible functional category changes, a subset of transitions between all sequence associated categories should be specified in the file for the `func_transitions_file` configuration parameter. Transitions are specified - one transitions per line - separated by a tab, and both functions listed should occur in the Sequence to Function Map file.
+As mutations arise along the phylogeny branch, the function of the corresponding (internal node) sequences can change. To allow only a subset of all possible functional category changes observed along branches of the phylogeny, a subset of transitions between all sequence associated categories should be specified in the file for the `func_transitions_file` configuration parameter. Transitions are specified - one transitions per line - separated by a tab, and both functions listed should occur in the Sequence to Function Map file.
 
+```
+2b	2be
+2br	2ber
+2be	2be
+```
 
 ### Phylogeny ensemble trees and associated data 
 Sets of phylogenetic trees to be used in directed and undirected phylogeny based network construction can be created using the [MrBayes](http://mrbayes.sourceforge.net/) phylogeny inference package. The tree and associated information files should be provided in the same directory and the file types should differ by suffix. There should be two to three file types associated with a given tree in the ensemble:
