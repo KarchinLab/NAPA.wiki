@@ -13,7 +13,8 @@ G238S   E240K   0.036027
 ```
 Networks in this format can be visualized in [CytoScape](http://www.cytoscape.org/what_is_cytoscape.html) or [Gephi](https://gephi.org/features/), for example. In CytoScape, the network can be [directly imported](http://wiki.cytoscape.org/Cytoscape_User_Manual/Creating_Networks) from the table above. The [yFiles organic automatic layout](http://wiki.cytoscape.org/Cytoscape_User_Manual/Navigation_Layout) could then be applied.
 
-![tem_aln](https://drive.google.com/file/d/1VCK2Jd1XWexDKBJZzKK4JLBlTHJxxPen/view?usp=sharing)
+
+![TEM alignment based network in Cytoscape](https://drive.google.com/file/d/1VCK2Jd1XWexDKBJZzKK4JLBlTHJxxPen/view?usp=sharing)
 
 <!---
 [Description of content and meaning of network file]
