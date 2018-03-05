@@ -20,7 +20,6 @@ Networks in this format can be visualized in [CytoScape](http://www.cytoscape.or
 [Note: the network file from multi seq alignment is different from the phylo network file in format (two columns vs three)  Both seem to work OK for Network Analysis.  Explain the difference or change so the produced networks are the same.] 
 -->
 
-<br>
 ### Network Analysis
 
 #### Network node community assignment
