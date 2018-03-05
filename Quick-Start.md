@@ -1,4 +1,4 @@
-# Quick Start
+#  
 
 Running NAPA Analysis requires two steps: 1. network construction and 2. network analysis.  The following quick start example uses data files that can be downloaded from the [[Sample Data]] page. Note: Please make sure you have followed the instructions on the [[Install]] page to install the NAPA package in your local python environment prior to running the Quick Start examples.
 
