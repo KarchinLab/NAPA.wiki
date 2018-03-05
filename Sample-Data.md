@@ -4,20 +4,22 @@ Sample data to use with the Quick Start example processing flows:
 
 ### (Multiple sequence) alignment based network reconstruction
 
-* [aln.config.yaml](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/config/aln.config.yaml) - Configuration File
-* [TEM-SHV-prot-aln.fasta](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-SHV-prot-aln.fasta) - Protein Multiple Sequence Alignment
-* [TEM-pos-list.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-pos-list.txt) - Position Re-Map File
-* [TEM-pos-subset.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-pos-subset.txt) - Position Subset
-* [TEM-functions.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-functions.txt) - Function Map File
-* [TEM-functions-selected.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-functions-selected.txt) - Selected Functions
+* [aln.config.yaml](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/config/aln.config.yaml) - Configuration file for the alignment-based network (always required)
+* [TEM-SHV-prot-aln.fasta](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-SHV-prot-aln.fasta) - Protein multiple sequence alignment (always required)
+* [TEM-pos-list.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-pos-list.txt) - Position re-map file (required when the amino acid residue numbering in the MSA is not sequential)
+* [TEM-pos-subset.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-pos-subset.txt) - Position subset (required when a subset of amino acid residue positions is to be included in the network)
+* [TEM-functions.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-functions.txt) - Maps FASTA IDs to function categories (required when choosing a subset of sequences in the MSA that belongs to a functional category)
+* [TEM-functions-selected.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-functions-selected.txt) - Selected function categories (only sequences belonging to these categories will be included)
 
 ### Phylogeny based network reconstruction
-
-* All files used in the alignment based network
-* [phylo.dir.config.yaml](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/config/phylo.dir.config.yaml) - Configuration File (Directed)
-* [phylo.undir.config.yaml](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/config/phylo.undir.config.yaml) - Configuration File (Undirected)
-* [trees.zip](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/trees.zip) - Zip file with Phylogenetic Tree Ensemble
-* [TEM-ext-spec-transitions.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-ext-spec-transitions.txt) - Selected Function Transitions
+* [phylo.dir.config.yaml](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/config/phylo.dir.config.yaml) -  Configuration file for the directed phylogeny-based network (always required when constructing a directed network) 
+* [phylo.undir.config.yaml](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/config/phylo.undir.config.yaml) -  Configuration file for the undirected phylogeny-based network (always required when constructing an undirected phylogeny-based network) 
+* [TEM-SHV-prot-aln.fasta](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-SHV-prot-aln.fasta) - Protein multiple sequence alignment (always required)
+* [TEM-pos-list.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-pos-list.txt) - Position re-map file (required when the amino acid residue numbering in the MSA is not sequential)
+* [TEM-pos-subset.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-pos-subset.txt) - Position subset (required when a subset of amino acid residue positions is to be included in the network)
+* [TEM-functions.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-functions.txt) - Maps FASTA IDs to function categories (required when choosing a subset of sequences in the MSA that belongs to a functional category)
+* [trees.zip](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/trees.zip) - Zip file with Phylogenetic Tree Ensemble (required for phylogeny-based networks, contains trees in Newick format, a FASTA of reconstructed internal node sequences for each tree, a table of reconstructed functional categories for the internal node sequences).
+* [TEM-ext-spec-transitions.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/TEM-ext-spec-transitions.txt) - Only consider branches in the phylogeny in which the inferred functional category changes from the first category in this table to the second.
 
 <!---
 * [tree-file-list.txt](https://github.com/KarchinLab/NAPA/blob/master/napa/tests/data/tree-file-list.txt) - Tree List File
