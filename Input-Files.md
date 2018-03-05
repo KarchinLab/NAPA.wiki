@@ -22,23 +22,44 @@ ARVGYIELDLNSGKILESFRPEERFPMMSTFKVLLCGAVL
 
 If the position of amino acids in the multiple sequence alignment file differs from a well-known, widely used protein position numbering scheme, this file can be used to re-map positions back to the well known positions. The file for the `pos_list_file` configuration parameter contains one row per position in the alignment. The position in the first column in the alignment will be mapped to the number given in the first row of this re-map file. The mapping should be in the first column, as further columns of the re-map file are ignored.
 
-<!---
-[Insert description of file contents.  Is it mapping from the MSA to the position number that should be used e.g. position 1 of MSA should now be called 3?  Why does it have AA sequence?  Is that the sequence of the wild type in the alignment?]
--->
-
+```
+3	M
+4	S
+5	I
+6	Q
+7	H
+8	F
+9	R
+10	V
+...
+```
+In the example above, the first position (first column in the MSA) would be referred to as the third position in the protein numbering, the second position in the alignment as the fourth, etc. The second column is ignored, and the user can specify the wild type or reference residues there.
 
 ### Position Subset File (Optional)
 
-Network construction can be restricted to a subset of the amino acids. The user may choose to provide a list of residues of interest in a separate file, rather than through the `protein_ranges` parameter in the configuration file. This file for this `pos_subset_file` parameter is simply a list of amino acids that should be included in the constructed network. Positions to include are listed as the numerical position of the amino acid - one position per line in the file. NOTE: If positions have been remapped through a position adjustment file, the remapped positions, rather than raw alignment columns have to be used.
+Network construction can be restricted to a subset of the amino acids. The user may choose to provide a list of residues of interest in a separate file, rather than through the `protein_ranges` parameter in the configuration file. This file for this `pos_subset_file` parameter is simply a list of amino acids that should be included in the constructed network. Positions to include are listed as the numerical position of the amino acid - one position per line in the file. NOTE: **If positions have been remapped through a position adjustment file, the remapped positions, rather than raw alignment columns have to be used.**
 
-<!---
-[Question are positions the position in the MSA file or position in the wild type sequence? Also, if a position adjustment file is used to force the numbering of the MSA to well known position numbers, is the subset specified with the new adjusted position numbers or the original ones?]
--->
+```
+23
+24
+25
+26
+27
+28
+29
+...
+```
 
 ### Sequence to Function Map File (Optional)
 
-The file for the `prot_func_file` configuration parameter identifies the function or phenotype category (if multiple categories exist and are known) of each of the sequences in the multiple sequence alignment file. This file is tab separated with a header line followed by one line per sequence. Each line has two columns: the identifier of the sequence (FASTA header) followed by the function.
-
+The file for the `prot_func_file` configuration parameter identifies the function or phenotype category (if multiple categories exist and are known) of some or all of the sequences in the multiple sequence alignment file. This file is tab separated with a header line followed by one line per sequence. Each line has two columns: the identifier of the sequence (FASTA header without the ">") followed by the function.
+```
+leafnode   function
+TEM_1      2b
+TEM_2      2b
+TEM_3      2be
+TEM_4      2be
+```
 ### Selected Function File (Optional)
 The file the `sel_prot_func_file` parameter contains a list (one per line) of the functions (phenotypes) that should be used to construct the network. The functions listed in the file should be a subset of the functions that occur in the Sequence to Function Map file. Only the sequences with a functional assignment contained in this file will be used to construct the alignment based network. For the phylogeny based network, only the sub-tree(s) encompassing sequences with corresponding selected functions will be used. 
 <!---
