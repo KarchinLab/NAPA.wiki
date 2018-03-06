@@ -14,9 +14,10 @@ G238S   E240K   0.036027
 Networks in this format can be visualized in [CytoScape](http://www.cytoscape.org/what_is_cytoscape.html) or [Gephi](https://gephi.org/features/), for example. In CytoScape, the network can be [directly imported](http://wiki.cytoscape.org/Cytoscape_User_Manual/Creating_Networks) from the table above. The [yFiles organic automatic layout](http://wiki.cytoscape.org/Cytoscape_User_Manual/Navigation_Layout) could then be applied.
 
 
+
+<!---
 ![test2](https://www.dropbox.com/s/fb7dzy7184tc64j/NAPA-TEM-aln-for-github.jpg?dl=1)
 ![test3](https://github.com/KarchinLab/NAPA/wiki/images/TEM-aln-for-wiki.png)
-<!---
 [Description of content and meaning of network file]
 [Example of a few lines from a network file?]
 [Describe how to view network in cytoscape]
