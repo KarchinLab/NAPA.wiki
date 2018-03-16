@@ -87,6 +87,6 @@ The relative path centralities are the based on the node centralities above. Whe
 
 ## Network visualization
 
-Below is an example of the OXA-51 \beta-lactamase mutation network that was visualized in Cytoscape. Visual mappings were applied in order to map node size to node outgoing weighted centrality, node color to community assignment, and link thickness to the weight (based co-occurrence counts) of that link.
+Below is an example of the OXA-51 beta-lactamase mutation network that was visualized in Cytoscape. Visual mappings were applied in order to map node size to node outgoing weighted centrality, node color to community assignment, and link thickness to the weight (based co-occurrence counts) of that link.
 ![OXA Directed Phylogeny Network](http://karchinlab.org/assets/img/NAPA_OXA-51-dir.jpeg)
 
