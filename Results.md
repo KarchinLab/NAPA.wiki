@@ -1,6 +1,6 @@
 ## NAPA Result Files
 
-NAPA constructs network to represent protein adaptive evolution by linking functionally associated mutations in the evolving protein. NAPA also produces a variety of analytical products from the network.
+NAPA constructs network to represent protein adaptive evolution by linking functionally associated mutations in the evolving protein. NAPA also produces a variety of analytical products from the network. 
 
 ### Network File
 Pairs of functionally associated mutations, based on evolutionary history of an adapting protein, are arranged in a network representation. The network file is a tab delimited file, where the first two columns represent the two connected nodes (mutations), and the third is the weight of the link, i.e. the estimated strength of the functional association between the two mutations, for example:
@@ -11,18 +11,8 @@ E104K   M182T   0.029707
 A237T   E240K   0.015209
 G238S   E240K   0.036027
 ```
-Networks in this format can be visualized in [CytoScape](http://www.cytoscape.org/what_is_cytoscape.html) or [Gephi](https://gephi.org/features/), for example. In CytoScape, the network can be [directly imported](http://wiki.cytoscape.org/Cytoscape_User_Manual/Creating_Networks) from the table above. The [yFiles organic automatic layout](http://wiki.cytoscape.org/Cytoscape_User_Manual/Navigation_Layout) could then be applied.
+Networks in this format can be visualized in [CytoScape](http://www.cytoscape.org/what_is_cytoscape.html) or [Gephi](https://gephi.org/features/), for example. 
 
-
-
-<!---
-![test2](https://www.dropbox.com/s/fb7dzy7184tc64j/NAPA-TEM-aln-for-github.jpg?dl=1)
-![test3](https://github.com/KarchinLab/NAPA/wiki/images/TEM-aln-for-wiki.png)
-[Description of content and meaning of network file]
-[Example of a few lines from a network file?]
-[Describe how to view network in cytoscape]
-[Note: the network file from multi seq alignment is different from the phylo network file in format (two columns vs three)  Both seem to work OK for Network Analysis.  Explain the difference or change so the produced networks are the same.] 
--->
 
 ### Network Analysis
 
@@ -95,4 +85,8 @@ The relative path centralities are the based on the node centralities above. Whe
 | E240K        | G238S | E104K | 0.6154    | 0.3434     | 0.3846     | 0.2721     | 0.1164        | 0.1474     | 0.7297          | 1.7971      | 0.0444           | 14            |
 
 
+## Network visualization
+
+Below is an example of the OXA-51 \beta-lactamase mutation network that was visualized in Cytoscape. Visual mappings were applied in order to map node size to node outgoing weighted centrality, node color to community assignment, and link thickness to the weight (based co-occurrence counts) of that link.
+![OXA Directed Phylogeny Network](http://karchinlab.org/assets/img/NAPA_OXA-51-dir.jpeg)
 
